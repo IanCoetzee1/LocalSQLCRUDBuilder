@@ -1,6 +1,6 @@
 <?
 //Code Generator helper file
-//code_gen_common.inc
+//code_gen_common-2.0.inc
 //Code generator helper file.
 //Updated 31 May 2018
 
@@ -214,7 +214,7 @@ if ($file[$key]['error']!=0) {
 			break;	//No file uploaded.
 		default: $error=5;
 	}
-	
+
 }
 
 if ($error>0) {
@@ -256,7 +256,7 @@ if ($file[$key]['error']!=0) {
 			break;	//No file uploaded.
 		default: $error=10;
 	}
-	
+
 } else {
 if (!img_is_img_file($tempfile)) {
 		$error=5;
@@ -270,9 +270,9 @@ if (!img_is_img_file($tempfile)) {
 		$error=6;
 		}
 	}
-		
-		
-	
+
+
+
 	}
 
 
@@ -293,15 +293,15 @@ if ($error>0) {
 	//Lets resize the file
 	list($img_width, $img_height, $img_type, $img_attr) = getimagesize($dir.$new_name);
 	if (($img_width>$fx)|($img_height>$fy)){
-		
+
 		if ($fkind==0) {
 		img_makeImg_proportion($dir.$new_name,$fx,$fy);
 		} else {
 		img_makeImg_strict($dir.$new_name,$fx,$fy);
 		}
-	
-		
-		
+
+
+
 	}
 	//Lets create a thumbnails
 		if ($tkind==0) {
@@ -309,9 +309,9 @@ if ($error>0) {
 		} else {
 		img_create_image_strict($dir.$new_name,$dir."tn_".$new_name,$tx,$ty);
 		}
-	
-		
-	
+
+
+
 }
 
 
@@ -378,7 +378,7 @@ header("Location:$dirurl");
 exit;
 }
 
-function cg_fix_insert($val){
+function cg_fix_insert($val,$dbh=""){
 global $_SERVER;
 //~cg~_REMOTE_ADDR, ~cg~_IP FORWARD FOR, ~cg~_NOW
 
@@ -403,7 +403,11 @@ switch ($val) {
 	case "~cg~_IP_FORWARD_FOR": $val="'".$_SERVER['HTTP_X_FORWARDED_FOR']."'";
 		break;
 	default:$val=stripslashes($val);
-		$val=addslashes($val);
+		if ($dbh==="") {
+			$val=addslashes($val);
+		} else {
+		$val=mysqli_real_escape_string($dbh,$val);
+		}
 		$val="'".$val."'";
 		break;
 }

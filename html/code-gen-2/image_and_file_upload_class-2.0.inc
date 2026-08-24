@@ -59,6 +59,30 @@ image_and_file_upload_class.inc - File and image uploading and image resizing cl
  		$class->Cleanup();
 */
 
+//ereg has been replaced in PHP7.0+ , so emulate it using preg_mtch and preg_replace
+if (!function_exists('ereg')) {
+function ereg($one,$two,$three="") {
+$retval=preg_match("/".$one."/",$two,$three);
+return $retval;
+}
+}
+
+if (!function_exists('ereg_replace')) {
+function ereg_replace($one,$two,$three="") {
+$retval=preg_replace("/".$one."/",$two,$three);
+return $retval;
+}
+}
+
+
+if (!function_exists('eregi_replace')) {
+function eregi_replace($one,$two,$three="") {
+$result = preg_replace("/\b(".$one.")\b/i", "$two", $three);
+$retval=preg_replace("/".$one."/",$two,$three);
+return $retval;
+}
+}
+//Done emulating ereg.
 
 class File_and_Image_Uploader {
 	
@@ -84,8 +108,15 @@ class File_and_Image_Uploader {
 	private $file_error;
 	private $file_size;
 	private $file_extention;
+	private $quality;
+	private $quality_png;
 	
-	public function __construct($directory,$file,$max_size,$required) {
+	public function __construct($directory,$file,$max_size,$required,$jpg_quality=80,$png_quality=2) {
+			
+			//print_r($file);
+			//die;
+			$this->quality = $jpg_quality;
+			$this->quality_png=$png_quality;			
 			$this->File_Name="";
 			$last_char=substr($directory,strlen($directory)-1,1);
 				if ($last_char!="/") {
@@ -207,8 +238,9 @@ public function Save_File() {
 				
 				if (!$this->file_error) {
 						if (!move_uploaded_file($this->file_temp, $this->file_dir.$this->File_Name)) {
+								//echo "Trying to upload ".$this->file_temp." ".$this->file_dir.$this->File_Name;
 								$this->Error=10;
-								$this->Error_Message="Unknown file system error. Could not save destination file.";
+								$this->Error_Message="Unknown file system error. Could not save destination file. (Temp File: ".$this->file_temp." Final file: ".$this->file_dir.$this->File_Name.")";
 						};
 				}
 				
@@ -456,7 +488,7 @@ private function thumb_jpeg($image_name,$new_width,$new_height)
 
     if (!$this->Error) {imagecopyresampled($destimg,$srcimg,0,0,0,0,$new_width,$new_height,ImageSX($srcimg),ImageSY($srcimg)) or $this->Set_Error(14,"Could not resize image."); };
 
-    if (!$this->Error) {ImageJPEG($destimg,$image_name,80) or $this->Set_Error(15,"Could not save image.");};
+    if (!$this->Error) {ImageJPEG($destimg,$image_name,$this->quality) or $this->Set_Error(15,"Could not save image.");};
 } 
 
 private function thumb_gif($image_name,$new_width,$new_height) 
@@ -468,7 +500,7 @@ private function thumb_gif($image_name,$new_width,$new_height)
 
     if (!$this->Error) {imagecopyresampled($destimg,$srcimg,0,0,0,0,$new_width,$new_height,ImageSX($srcimg),ImageSY($srcimg)) or $this->Set_Error(14,"Could not resize image."); };
 
-    if (!$this->Error) {ImageGIF($destimg,$image_name) or $this->Set_Error(15,"Could not save image.");};
+    if (!$this->Error) {ImageGIF($destimg,$image_name,$this->quality) or $this->Set_Error(15,"Could not save image.");};
 } 
 
 private function thumb_png($image_name,$new_width,$new_height) 
@@ -480,7 +512,7 @@ private function thumb_png($image_name,$new_width,$new_height)
 
     if (!$this->Error) {imagecopyresampled($destimg,$srcimg,0,0,0,0,$new_width,$new_height,ImageSX($srcimg),ImageSY($srcimg)) or $this->Set_Error(14,"Could not resize image."); };
 
-    if (!$this->Error) {ImagePNG($destimg,$image_name,2) or $this->Set_Error(15,"Could not save image.");};
+    if (!$this->Error) {ImagePNG($destimg,$image_name,$this->quality_png) or $this->Set_Error(15,"Could not save image.");};
 } 
 
 private function Set_Error($code,$description) {
