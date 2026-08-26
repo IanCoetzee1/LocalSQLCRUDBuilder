@@ -1,4 +1,4 @@
-<?
+<?php
 /*
 image_and_file_upload_class.inc - File and image uploading and image resizing class.
 */

@@ -1,4 +1,4 @@
-<?
+<?php
 require "maintain_variables.inc";
 
 $env_file=__DIR__."/.env";
@@ -61,7 +61,7 @@ if ($password=="") {
 <table width="90%" border="0" align="center">
 <tr>
 <td colspan="2"><div><span class="normaltextbold">Database server login</span><br>
-<? if ($error){?>	<span class="requiredfield">Error: <?=$error?></span><br><?}?>&nbsp;</div></td>
+<?php if ($error){?>	<span class="requiredfield">Error: <?=$error?></span><br><?php }?>&nbsp;</div></td>
 
 </tr>
 
@@ -90,7 +90,7 @@ if ($password=="") {
 <input type="hidden" name="token" value="<?=$_GET['token']?>">
 </form>
 
-<?
+<?php
 
 }
 

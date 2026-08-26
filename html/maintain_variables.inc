@@ -1,4 +1,4 @@
-<?
+<?php
 /*
 X-SiteAdmin configuration file
 (C) Copyright BusDev Design Studios (Pty) Ltd.
@@ -307,7 +307,7 @@ global $database_name,$table,$description,$xsiteadmin_version;
 ?>
 <html>
 <head>
-<title><?echo "X-SiteAdmin v$xsiteadmin_version - $database_name"?></title>
+<title><?php echo "X-SiteAdmin v$xsiteadmin_version - $database_name"?></title>
 <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
 <LINK REL="StyleSheet" HREF="default.css" TYPE="text/css">
 <script language="JavaScript">
@@ -345,7 +345,7 @@ function MM_jumpMenu(targ,selObj,restore){ //v3.0
       <TD height="30" colSpan=2 valign="top"><!--DWLayoutEmptyCell-->&nbsp;</TD>
     </TR>
 </table><br><br>
-<?
+<?php
 }
 
 function X_BOTTOM(){
@@ -379,13 +379,13 @@ $lisensed="";
               </div>
             </td>
             <td width="58%"><span class="smalltext"> &nbsp;Powered by <span class="smalltextbold">X-SiteAdmin</span>
-              <?echo $xsiteadmin_version?></span> </td>
+              <?php echo $xsiteadmin_version?></span> </td>
           </tr>
           <tr>
             <td colspan="2">
               <div align="center" class="smalltext">(c) Copyright 2002 - <a href="http://www.webmagic.co.za" target="_blank">BusDev
                 Design Studios (Pty) Ltd.</a><br>
-                All rights reserved. <?echo $lisensed;?>
+                All rights reserved. <?php echo $lisensed;?>
                  </div>
             </td>
           </tr>
@@ -396,7 +396,7 @@ $lisensed="";
   </tr>
 </table>
 
-<?
+<?php
 }
 
 function my_X_TOP(){
@@ -404,7 +404,7 @@ global $database_name,$table,$description,$xsiteadmin_version;
 ?>
 <html>
 <head>
-<title><?echo "X-SiteAdmin v$xsiteadmin_version - $database_name"?></title>
+<title><?php echo "X-SiteAdmin v$xsiteadmin_version - $database_name"?></title>
 <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
 <LINK REL="StyleSheet" HREF="default.css" TYPE="text/css">
 <script language="JavaScript">
@@ -450,7 +450,7 @@ function popSubmit(form) {
       <TD height="30" colSpan=2 valign="top"><!--DWLayoutEmptyCell-->&nbsp;</TD>
     </TR>
 </table><br><br>
-<?
+<?php
 }
 
 function my_X_BOTTOM(){
@@ -484,13 +484,13 @@ $lisensed="";
               </div>
             </td>
             <td width="58%"><span class="smalltext"> &nbsp;Powered by <span class="smalltextbold">X-SiteAdmin</span>
-              <?echo $xsiteadmin_version?></span> </td>
+              <?php echo $xsiteadmin_version?></span> </td>
           </tr>
           <tr>
             <td colspan="2">
               <div align="center" class="smalltext">(c) Copyright 2002 - <a href="http://www.webmagic.co.za" target="_blank">BusDev
                 Design Studios (Pty) Ltd.</a><br>
-                All rights reserved. <?echo $lisensed;?>
+                All rights reserved. <?php echo $lisensed;?>
                  </div>
             </td>
           </tr>
@@ -501,7 +501,7 @@ $lisensed="";
   </tr>
 </table>
 
-<?
+<?php
 }
 
 function location($dirurl){

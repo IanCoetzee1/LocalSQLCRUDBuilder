@@ -1,4 +1,4 @@
-<?
+<?php
 /*
 Code_gen_2
 Lastedited - 21 Feb 2019
@@ -245,7 +245,7 @@ $database_password_handler="database_password";
 <table width="90%" border="0">
 <tr>
 <td width="50%"><div align="right"><span class="normaltextbold">Database: <?=get_db_list("dbase","$dbase",$dbh);?>&nbsp;</span></div></td>
-<td width="50%"><span class="normaltextbold">Table: <?if ($dbase=="") {
+<td width="50%"><span class="normaltextbold">Table: <?php if ($dbase=="") {
 echo "Choose a database first";
 } else {
 $database_name=$dbase;
@@ -254,7 +254,7 @@ echo get_table_list("table",$table,$dbase,$dbh);
 
 ?></span></td>
 </tr>
-<?
+<?php
 if (($dbase!="") & ($table!="")) {
 $set_action="generate";
 $q="describe $table";
@@ -272,7 +272,7 @@ mysqli_free_result($result);
 
 ?>
 
-<form name="form1" action="code_gen.php" method="post" <?if ($target=="blank") {echo "target=\"_blank\"";}?>>
+<form name="form1" action="code_gen.php" method="post" <?php if ($target=="blank") {echo "target=\"_blank\"";}?>>
 <input type="hidden" name="dbase" value="<?=$dbase?>">
 <input type="hidden" name="table" value="<?=$table?>">
 <tr>
@@ -308,31 +308,31 @@ mysqli_free_result($result);
 </tr>
 <tr>
 <td><div align="right"><span class="normaltextbold">Name: <input type="text" name="fname" value="<?=$fname?>" class="textfield">&nbsp;</span></div></td>
-<td><div align="left"><span class="normaltextbold"><?
+<td><div align="left"><span class="normaltextbold"><?php
 $options=array('post','get');
 echo select_list("f_method",$f_method,$options)?> :Method</span></div></td>
 </tr>
 <tr>
-<td><div align="right"><span class="normaltextbold">Encode type: <?
+<td><div align="right"><span class="normaltextbold">Encode type: <?php
 $options=array('','multipart/form-data');
 echo select_list("f_encode_type",$f_encode_type,$options)?>&nbsp;</span></div></td>
 <td><div align="left"><span class="normaltextbold">&nbsp;</span></div></td>
 </tr>
 <tr>
 <td><div align="right"><span class="normaltextbold">Form width: <input type="text" name="f_width" value="<?=$f_width?>" class="textfield">&nbsp;</span></div></td>
-<td><div align="left"><span class="normaltextbold"><?
+<td><div align="left"><span class="normaltextbold"><?php
 $options=array('left','center','right');
 echo select_list("f_align",$f_align,$options)?> :Form alignment</span></div></td>
 </tr>
 <tr>
 <td><div align="right"><span class="normaltextbold">First column width: <input type="text" name="col1_width" value="<?=$col1_width?>" class="textfield">&nbsp;</span></div></td>
-<td><div align="left"><span class="normaltextbold"><?
+<td><div align="left"><span class="normaltextbold"><?php
 $options=array('','nowrap');
 echo select_list("col1_wrap",$col1_wrap,$options)?> :Wrap text</span></div></td>
 </tr>
 <tr>
 <td><div align="right"><span class="normaltextbold">Second column width: <input type="text" name="col2_width" value="<?=$col2_width?>" class="textfield">&nbsp;</span></div></td>
-<td><div align="left"><span class="normaltextbold"><?
+<td><div align="left"><span class="normaltextbold"><?php
 $options=array('','wrap');
 echo select_list("col2_wrap",$col2_wrap,$options)?> :Wrap text</span></div></td>
 </tr>
@@ -349,10 +349,10 @@ echo select_list("col2_wrap",$col2_wrap,$options)?> :Wrap text</span></div></td>
 <td colspan="2"><center><span class="normaltextbold"><br><u>Button settings</u><br>&nbsp;</span></center></td>
 </tr>
 <tr>
-<td><div align="right"><span class="normaltextbold">Button preset: <?
+<td><div align="right"><span class="normaltextbold">Button preset: <?php
 $options=array(1=>"Single column",2=>"Duel column, buttons in first column",3=>"Duel column, buttons in second column");
 echo select_list_key("but_preset",$but_preset,$options)?>&nbsp;</span></div></td>
-<td><div align="left"><span class="normaltextbold"><?
+<td><div align="left"><span class="normaltextbold"><?php
 $options=array('left','center','right');
 echo select_list("but_align",$but_align,$options)?> :Button alignment</span></div></td>
 </tr>
@@ -364,10 +364,10 @@ echo select_list("but_align",$but_align,$options)?> :Button alignment</span></di
 <td colspan="2"><center><span class="normaltextbold"><br><u>Code actions</u><br>&nbsp;</span></center></td>
 </tr>
 <tr>
-<td><div align="right"><span class="normaltextbold">Generate: <?
+<td><div align="right"><span class="normaltextbold">Generate: <?php
 $options=array("Form, insert and edit");
 echo select_list("genop",$genop,$options)?>&nbsp;</span></div></td>
-<td><div align="left"><span class="normaltextbold"><?
+<td><div align="left"><span class="normaltextbold"><?php
 $options=array('Yes','No');
 $dbh_options="Yes";
 echo select_list("dbh_options",$dbh_options,$options)?> :Open and close $dbh connections</span></div></td>
@@ -429,7 +429,7 @@ echo select_list("dbh_options",$dbh_options,$options)?> :Open and close $dbh con
 <td><div align="left"><span class="normaltextbold"><input type="text" name="f_script" value="<?=$f_script?>" class="textfield"> :Form action script</span></div></td>
 </tr>
 <tr>
-<td><div align="right"><span class="normaltextbold">Auto add colon after field heading: <?
+<td><div align="right"><span class="normaltextbold">Auto add colon after field heading: <?php
 $options=array('No','Yes');
 echo select_list("add_colon",$add_colon,$options)?>&nbsp;</span></div></td>
 <td><div align="left">&nbsp;</td>
@@ -440,7 +440,7 @@ echo select_list("add_colon",$add_colon,$options)?>&nbsp;</span></div></td>
 	<table width="100%" border="0" class="tableborder">
 <tr>
 <td width="1%" nowrap class="darktblfield"><span class="normaltextbold">Page title:</span></td>
-<?if ($page_title=="") {
+<?php if ($page_title=="") {
 $page_title=$table." administration";
 } ?>
 <td class="lighttblfield"><span class="normaltext"> <input type="text" name="page_title" value="<?=$page_title?>" class="textfield">
@@ -458,7 +458,7 @@ $page_title=$table." administration";
 <tr>
 <td width="1%" nowrap class="darktblfield"><span class="normaltextbold">Reference field:</span></td>
 <td class="lighttblfield"><span class="normaltext"><select name="ref_Field" class="selectfield">
-	<?
+	<?php
 	$q="describe $table";
 	
 	if ($ref_Field=="") {
@@ -501,7 +501,7 @@ mysqli_free_result($result);
 <tr>
 <td width="1%" nowrap class="darktblfield"><span class="normaltextbold">Order field:</span></td>
 <td class="lighttblfield"><span class="normaltext"><select name="order_Field" class="selectfield">
-	<?
+	<?php
 if ($order_Field=="") {
 $order_Field=$ref_Field;
 }
@@ -535,7 +535,7 @@ mysqli_free_result($result);
 	<table width="100%" border="0" class="tableborder">
 <tr>
 <td class="lighttblfield"><span class="normaltext">
-	<?
+	<?php
 	$q="describe $table";
 
 mysqli_select_db($dbh,$dbase);
@@ -556,7 +556,7 @@ $my_w=round(100/$my_cols,2);
 			$listFields=array();
 	}
 
-?><table width="100%" border="0" cellspacing="2"<?
+?><table width="100%" border="0" cellspacing="2"<?php
 
 for ($y=0;$y<$items_per_col;$y++) {
 		echo "<tr>";
@@ -577,7 +577,7 @@ for ($y=0;$y<$items_per_col;$y++) {
 		echo "</tr>";
 }
 
-?></table><?
+?></table><?php
 
 /*
 
@@ -604,7 +604,7 @@ Search fields
 	<table width="100%" border="0" class="tableborder">
 <tr>
 <td class="lighttblfield"><span class="normaltext">
-	<?
+	<?php
 	$q="describe $table";
 
 mysqli_select_db($dbh,$dbase);
@@ -625,7 +625,7 @@ $my_w=round(100/$my_cols,2);
 			$searchFields=array();
 	}
 
-?><table width="100%" border="0" cellspacing="2"<?
+?><table width="100%" border="0" cellspacing="2"<?php
 
 for ($y=0;$y<$items_per_col;$y++) {
 		echo "<tr>";
@@ -646,7 +646,7 @@ for ($y=0;$y<$items_per_col;$y++) {
 		echo "</tr>";
 }
 
-?></table><?
+?></table><?php
 
 /*
 
@@ -670,7 +670,7 @@ mysqli_free_result($result);
 <td width="1%" nowrap class="darktblfield"><span class="heading">Field</span></td>
 <td class="lighttblfield"><span class="heading">Settings</span></td>
 </tr>
-<?
+<?php
 $set_action="generate";
 
 $q="describe $table";
@@ -688,16 +688,16 @@ mysqli_free_result($result);
 </td>
 </tr>
 <tr>
-<td colspan="2"><center><input type="hidden" name="action" value="<?=$set_action?>"><input type="submit" name="submit" value="<?if ($set_action=="") { echo "Update";} else {echo "Generate";}?>" class="buttonfield"></center></td>
+<td colspan="2"><center><input type="hidden" name="action" value="<?=$set_action?>"><input type="submit" name="submit" value="<?php if ($set_action=="") { echo "Update";} else {echo "Generate";}?>" class="buttonfield"></center></td>
 </tr>
 </form>
 </table>
-<?} else {?>
+<?php } else {?>
 </table>
-<?}?>
+<?php }?>
 
 </center>
-<?
+<?php
 
 
 }
@@ -747,9 +747,9 @@ echo "&lt;?\n";
 //Include all the required external files.
 	require "<?=$common_dir?>variables.inc";
 	require "<?=$common_dir?>code-gen-2/forms_u-2.0.inc";
-<?if ((has_type($table_ar,"image"))|(has_type($table_ar,"file"))) {?>
+<?php if ((has_type($table_ar,"image"))|(has_type($table_ar,"file"))) {?>
 	require "<?=$common_dir?>code-gen-2/image_and_file_upload_class-2.0.inc";
-<?}?>
+<?php }?>
 	require "<?=$common_dir?>code-gen-2/code_gen_common-2.0.inc";
 //End of include files
 
@@ -769,7 +769,7 @@ echo "&lt;?\n";
 	$max_show="20";
 //End defining variables.
 
-<?
+<?php
 	if (!is_array($listFields)) {
 			$listFields=array();
 	}
@@ -790,7 +790,7 @@ $<?=$database_handler?> = mysqli_connect( $<?=$database_server_handler?>, $<?=$d
 // When working with Cyrillic chars use utf8mb4
 // $<?=$database_handler?>-&gt;set_charset('utf8mb4');
 $<?=$database_handler?>-&gt;set_charset('latin1');
-<?}
+<?php }
 
 
 if (!is_array($searchFields)) {
@@ -809,7 +809,7 @@ $search_st=substr($search_st,0,strlen($search_st)-4);
 ?>
 
 if ($action=="<?=$f_action?>") {
-<?
+<?php
 list($tfname,$text)= explode(".",$f_script);
 $tab_name=$tfname."_".$f_action;
 ?>
@@ -823,7 +823,7 @@ $page_title="<?=$page_title?>";
 if ($start=="") {
 $start=0;
 }
-<?if (count($searchFields)>0) {?>
+<?php if (count($searchFields)>0) {?>
 if (($dosearch!=1)&&($search!="")) {
 $dosearch=0;
 $<?=$database_query?>="select <?=$primary_key?> from <?=$table?>";
@@ -831,9 +831,9 @@ $<?=$database_query?>="select <?=$primary_key?> from <?=$table?>";
 $<?=$database_query?>="select <?=$primary_key?> from <?=$table?> where <?=$search_st?>";
 $dosearch=1;
 }
-<?} else {?>
+<?php } else {?>
 $<?=$database_query?>="select <?=$primary_key?> from <?=$table?>";
-<?}?>
+<?php }?>
 $<?=$database_result?>=mysqli_query($<?=$database_handler?>,$<?=$database_query?>) or cg_sql_error($<?=$database_name_handler?>,$<?=$database_query?>,mysqli_errno($<?=$database_handler?>),mysqli_error($<?=$database_handler?>));
 $total_results=mysqli_num_rows($<?=$database_result?>);
 mysqli_free_result($<?=$database_result?>);
@@ -860,7 +860,7 @@ echo "
 		&lt;/div&gt;
                      		
 &lt;/div&gt;
-<?if (count($searchFields)>0) {?>
+<?php if (count($searchFields)>0) {?>
 &lt;div style=\"display:block\"&gt;
 &lt;form method=\"POST\" action=\"".htmlspecialchars($_SERVER["PHP_SELF"])."\"&gt;
 &lt;input type=\"hidden\" id=\"action\" name=\"action\" value=\"$action\"&gt;
@@ -870,30 +870,30 @@ echo "
 &lt;/form&gt;
 &lt;/div&gt;
 &lt;br&gt;&lt;hr&gt;
-<?} else {?>
+<?php } else {?>
                      		&nbsp;&nbsp;&lt;br&gt;&amp;nbsp;
-<?}?>                     		
+<?php }?>                     		
 	";
 
 if ($total_results<1) {
 echo "&lt;br&gt;&lt;br&gt;&lt;center&gt;No entries found.&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;&amp;nbsp;&lt;/center&gt;";
 	} else {
-<?
+<?php
 	reset ($listFields);
 	$items_Select="";
 	foreach ($listFields as $varname => $value) {
 	$items_Select.=",".$value;
 	}
 ?>
-<?if (count($searchFields)>0) {?>
+<?php if (count($searchFields)>0) {?>
 if ($search!="") {
 $<?=$database_query?>="select <?=$primary_key?> <?=$items_Select?> from <?=$table?> where <?=$search_st?> order by <?=$order_Field?> limit $start, $max_show";
 } else {
 $<?=$database_query?>="select <?=$primary_key?> <?=$items_Select?> from <?=$table?> order by <?=$order_Field?> limit $start, $max_show";
 }
-<?} else {?>
+<?php } else {?>
 $<?=$database_query?>="select <?=$primary_key?> <?=$items_Select?> from <?=$table?> order by <?=$order_Field?> limit $start, $max_show";
-<?}?>
+<?php }?>
 $<?=$database_result?>=mysqli_query($<?=$database_handler?>,$<?=$database_query?>) or cg_sql_error($<?=$database_name_handler?>,$<?=$database_query?>,mysqli_errno($<?=$database_handler?>),mysqli_error($<?=$database_handler?>));
 $toshow=mysqli_num_rows($cg_result);
 $stto=$start+1;
@@ -903,13 +903,13 @@ echo $total_results." records found. Displaying record ".$stto." to ".($start+$t
     &lt;table class=\"table table-bordered table-hover\"&gt;
 	&lt;thead&gt;
 	&lt;tr&gt;
-	<?
+	<?php
 	reset ($listFields);
 	foreach ($listFields as $varname => $value) {
 	
 	?>
 	&lt;th nowrap&gt;&lt;span class=\"<?=$heading_css?>\"&gt;<?=get_nicename($value)?>&lt;/span&gt;&lt;/th&gt;
-	<?}?>
+	<?php }?>
 	&lt;th width=\"1%\" nowrap&gt;&lt;span class=\"heading\"&gt;&lt;div align=\"right\"&gt;Action&lt;/div&gt;&lt;/span&gt;&lt;/th&gt;
 	&lt;/tr&gt;
 	&lt;/thead&gt;
@@ -922,13 +922,13 @@ echo $total_results." records found. Displaying record ".$stto." to ".($start+$t
 		$delst=str_replace("'","\\'",$delst);
 		$delst=htmlentities($delst,ENT_QUOTES | ENT_IGNORE, "UTF-8");
 		echo "&lt;tr&gt;
-<?reset ($listFields);
+<?php reset ($listFields);
 		foreach ($listFields as $varname => $value) {
 		
 	?>
 		
 		&lt;td&gt;&lt;span class=\"<?=$normaltext_css?>\"&gt;".htmlspecialchars(stripslashes($<?=$database_row?>['<?=$value?>']))."&lt;/span&gt;&lt;/td&gt;
-<?}?>
+<?php }?>
 		&lt;td width=\"1%\" nowrap&gt;&lt;span class=\"<?=$normaltext_css?>\"&gt;&lt;div align=\"right\"&gt;&lt;a href=\"<?=$f_script?>?action=<?=$add_action?>&amp;<?=$primary_key?>=".$<?=$database_row?>['<?=$primary_key?>']."&amp;page_start=$start&amp;max_show=$max_show\" class=\"btn btn-primary\"&gt;Edit&lt;/a&gt; &lt;a href=\"javascript:confirm_proceed('<?=$f_script?>?action=<?=$really_del_action?>&amp;<?=$primary_key?>=".$<?=$database_row?>['<?=$primary_key?>']."&amp;max_show=$max_show','','Are you sure you wish to delete the record: $delst ?')\" class=\"btn btn-danger\"&gt;Delete&lt;/a&gt;&lt;/div&gt;&lt;/span&gt;&lt;/td&gt;
 		&lt;/tr&gt;";
 		}
@@ -1036,7 +1036,7 @@ if ($error=="") {
 				$cg_defaults=mysqli_fetch_assoc($<?=$database_result?>);
 				mysqli_free_result($<?=$database_result?>);
 			
-<?
+<?php
 		reset($table_ar);
 		//while (list ($key, $val) = each ($table_ar)) {
 		foreach($table_ar as $key => $val){
@@ -1057,14 +1057,14 @@ if ($error=="") {
 			
 		} //End of [if ($<?=$primary_key?>!="")]
 	
-<?
+<?php
 	//$varname="$".$database_handler;
 	//$dbresourceval=eval("echo $varname;");
 $f_code= gen_form($dbase,$table,$table_ar,$primary_key,$add_colon,$dbh);
  ?>
 	
 	//Finished loading default values
-<?if (is_array($REDACTOR_Fields)) {?>	
+<?php if (is_array($REDACTOR_Fields)) {?>	
 	//Create Redactor fonts init - Gets added to the init form $additional_styles down below
 	
 	$styles_dropdown_format="&lt;style&gt;
@@ -1090,7 +1090,7 @@ $f_code= gen_form($dbase,$table,$table_ar,$primary_key,$add_colon,$dbh);
 	
 	
 ?&gt;
-<?
+<?php
 reset($REDACTOR_Fields);
 foreach ($REDACTOR_Fields as $redactor_key=>$field_name) {
 	
@@ -1109,44 +1109,44 @@ $field_name="cg_".$field_name;
 		&lt;input type="hidden" name="image_directory" id="image_directory" value="&lt?=urlencode($image_directory)?&gt;" /&gt;
 		&lt;input type="hidden" name="height" id="height" value="600" /&gt;
 		
-<?if (in_array("html_align",$redactor_tests)) {?>
+<?php if (in_array("html_align",$redactor_tests)) {?>
 		&lt;!--allow_alignment='' dont allow, any alignment options --&gt;
 		&lt;input type="hidden" name="allow_alignment" id="allow_alignment" value="1" /&gt;
-<?} else {?>
+<?php } else {?>
 		&lt;!--allow_alignment='' dont allow, any alignment options --&gt;
 		&lt;input type="hidden" name="allow_alignment" id="allow_alignment" value="" /&gt;
-<?}?>
-<?if (in_array("html_tables",$redactor_tests)) {?>
+<?php }?>
+<?php if (in_array("html_tables",$redactor_tests)) {?>
 		&lt;!--allow_table_upload='' dont allow, any value passed tables --&gt;
 		&lt;input type="hidden" name="allow_table_upload" id="allow_table_upload" value="1" /&gt;
-<?} else {?>
+<?php } else {?>
 		&lt;!--allow_table_upload='' dont allow, any value passed tables --&gt;
 		&lt;input type="hidden" name="allow_table_upload" id="allow_table_upload" value="" /&gt;
-<?}?>
-<?if (in_array("html_image_upload",$redactor_tests)) {?>
+<?php }?>
+<?php if (in_array("html_image_upload",$redactor_tests)) {?>
 		&lt;!--allow_image_upload='' dont allow, any value passed allows image uploads --&gt;
 		&lt;input type="hidden" name="allow_image_upload" id="allow_image_upload" value="1" /&gt;
-<?} else {?>
+<?php } else {?>
 		&lt;!--allow_image_upload='' dont allow, any value passed allows image uploads --&gt;
 		&lt;input type="hidden" name="allow_image_upload" id="allow_image_upload" value="" /&gt;
-<?}?>
-<?if (in_array("html_youtube_insert",$redactor_tests)) {?>
+<?php }?>
+<?php if (in_array("html_youtube_insert",$redactor_tests)) {?>
 		&lt;!--allow_video_upload='' dont allow, any value passed allows video embedings --&gt;
 		&lt;input type="hidden" name="allow_video_upload" id="allow_video_upload" value="1" /&gt;
-<?} else {?>
+<?php } else {?>
 		&lt;!--allow_video_upload='' dont allow, any value passed allows video embedings --&gt;
 		&lt;input type="hidden" name="allow_video_upload" id="allow_video_upload" value="" /&gt;
-<?}?>
+<?php }?>
 		&lt;!--Additional styles --&gt;
 		&lt;input type="hidden" name="additional_styles_dropdown" id="additional_styles_dropdown" value="&lt?=urlencode($styles_dropdown_format)?&gt" /&gt;
 		&lt;input type="hidden" name="additional_styles" id="additional_styles" value="&lt?=urlencode($styles)?&gt" /&gt;
 		&lt;input type="submit"&gt;
 	&lt;/form&gt;
-<?}?>
+<?php }?>
 
 &lt;?	
 	//End of Redactor init
-<?}?>	
+<?php }?>	
 	//Call and configure Form object
 	$t_max=<?=$max_text?>;
 	$t_size=<?=$size_text?>;
@@ -1162,11 +1162,11 @@ $field_name="cg_".$field_name;
 	$myForm->add_hidden_element("page_start","$page_start");
 	$myForm->add_hidden_element("max_show","$max_show");	
 	$myForm->Set_Script("<?=$f_script?>");
-<?
+<?php
 echo $f_code;
 ?>
 
-<?if (is_array($REDACTOR_Fields)) {?>		
+<?php if (is_array($REDACTOR_Fields)) {?>		
 	$Page_JS="&lt;script&gt;
 	
 	function get_iframe_content(el_name) {
@@ -1178,29 +1178,29 @@ echo $f_code;
 	
 	function submit_all_wysiwyg_iframes(){
  		//Auto populate hidden value with the value from the iFrame
-	<?
+	<?php
  reset($REDACTOR_Fields);
  foreach ($REDACTOR_Fields as $redactor_key=>$field_name) {
  	$field_name="cg_".$field_name;
  	?>
  	get_iframe_content('<?=$field_name?>');
- 	<?}?>
+ 	<?php }?>
   return true;
 	}
 	
 
 	$(document).ready(function(){
  		//Auto submit the redactor forms	 
- <?
+ <?php
  reset($REDACTOR_Fields);
  foreach ($REDACTOR_Fields as $redactor_key=>$field_name) {
  	$field_name="cg_".$field_name;
  	?>		document.getElementById(\"Redactor_form_<?=$field_name?>\").submit();
-<?}?>
+<?php }?>
 	});
 
 	&lt;/script&gt;";
-<?}?>
+<?php }?>
 	
 	if ($<?=$primary_key?>=="") {
 		$page_title="<?=$page_title?> - Add a new entry";
@@ -1221,7 +1221,7 @@ echo $f_code;
 
 if ($action=="<?=$really_del_action?>") {
 $active_tab="<?=$tab_name?>";
-<?if (has_type($table_ar,"file")) {
+<?php if (has_type($table_ar,"file")) {
 		reset($table_ar);
 			foreach($table_ar as $key => $val){
 						if (strtolower($table_ar[$key]['element_type'])=="file") {
@@ -1236,14 +1236,14 @@ $active_tab="<?=$tab_name?>";
 	}
 	}
 	mysqli_free_result($<?=$database_result?>);
-<?													
+<?php
 						}
 			}
 
 
 	}?>
 
-<?if (has_type($table_ar,"image")) {
+<?php if (has_type($table_ar,"image")) {
 		reset($table_ar);
 			foreach($table_ar as $key => $val){
 						if (strtolower($table_ar[$key]['element_type'])=="image") {
@@ -1264,7 +1264,7 @@ $active_tab="<?=$tab_name?>";
 	
 	}
 	mysqli_free_result($<?=$database_result?>);
-<?													
+<?php
 						}
 			}
 
@@ -1277,7 +1277,7 @@ $active_tab="<?=$tab_name?>";
 	cg_location(&quot;<?=$f_script?>?action=<?=$f_action?>&max_show=<?=$max_show?>&quot;);	
 } //End of [if ($action=="<?=$really_del_action?>")]
 
-<?if (has_type($table_ar,"image")) {?>
+<?php if (has_type($table_ar,"image")) {?>
 
 if ($action=="<?=$del_image_action?>") {
 	$<?=$database_query?>="select <?=$primary_key?>,$field from <?=$table?> where <?=$primary_key?>='$<?=$primary_key?>'";
@@ -1425,9 +1425,9 @@ if (!$submit) {
 
 } //End of [if ($action=="<?=$update_image_action?>")]
 
-<?}?>
+<?php }?>
 
-<?if (has_type($table_ar,"file")) {?>
+<?php if (has_type($table_ar,"file")) {?>
 if ($action=="<?=$del_file_action?>") {
 $active_tab="<?=$tab_name?>";
 	$<?=$database_query?>="select <?=$primary_key?>,$field from <?=$table?> where <?=$primary_key?>='$<?=$primary_key?>'";
@@ -1550,15 +1550,15 @@ if (!$submit) {
 } //End of [if ($action=="<?=$update_file_action?>")]
 
 
-<?}?>
+<?php }?>
 
-<?if ($dbh_options=="Yes") {?>
+<?php if ($dbh_options=="Yes") {?>
 //Close database connection
 mysqli_close($<?=$database_handler?>);
-<?}?>
+<?php }?>
 
 
-<?
+<?php
 echo "?&gt;";
 echo "</pre>";
 }
@@ -1848,11 +1848,11 @@ $opt_val=get_field_types($info['Field'],$info['Default'],$type,$spec_type,$ar_na
 $opt_val=get_field_options($info['Field'],$info['Default'],$type,$info['Type'],$spec_type,$ar_name,$table_ar,$dbh);
 }
 /*
- (<?print_r($info)?>:<?=$type?>:<?=$spec_type?>)
+ (<?php print_r($info)?>:<?=$type?>:<?=$spec_type?>)
 */
 ?>
 <td width="1%" nowrap class="darktblfield" valign="top"><span class="normaltext"><span class="normaltextbold"><?=htmlspecialchars(stripslashes($info['Field']))?>&nbsp;</span>
-<?if ($table_ar[$info['Field']]["element_type"]!="") {
+<?php if ($table_ar[$info['Field']]["element_type"]!="") {
 echo "<br>Element type: ".$table_ar[$info['Field']]["element_type"]."&nbsp;";
 }?>
 <br>Field type: <?=$type?>&nbsp;<br>
@@ -1860,7 +1860,7 @@ Special type: <?=$spec_type?>&nbsp;
 </span></td>
 <td class="lighttblfield" valign="top"><span class="normaltext"><?=$opt_val?></span></td>
 </tr>
-<?
+<?php
 
 
 }

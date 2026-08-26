@@ -1,4 +1,4 @@
-<?
+<?php
 //Code Generator helper file
 //code_gen_common-2.0.inc
 //Code generator helper file.
